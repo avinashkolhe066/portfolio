@@ -70,7 +70,6 @@ export default function Hero() {
               </span>
               Open to internships and fresher roles
             </span>
-            <span className="text-muted">MCA student in Mumbai</span>
           </div>
 
           <h1
