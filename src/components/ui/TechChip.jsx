@@ -75,22 +75,15 @@ export function TechIcon({ name, fallback = Sparkles, ...props }) {
   return <Icon color={match?.[2]} {...props} />;
 }
 
-export default function TechChip({ name, className = "", style }) {
+export function TechCard({ name }) {
   const match = rules.find(([re]) => re.test(name));
   const Icon = match?.[1] ?? Sparkles;
-  const brand = match?.[2];
+  const color = match?.[2] ?? "rgb(var(--accent))";
+
   return (
-    <span
-      className={`inline-flex items-center gap-3 rounded-2xl border border-line bg-bg/50 py-2 pl-2 pr-4 text-sm font-medium text-fg backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-[var(--glow)] hover:shadow-[0_12px_28px_-12px_var(--glow)] sm:text-base ${className}`}
-      style={{ ...style, "--glow": brand || "rgb(var(--accent))" }}
-    >
-      <span
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
-        style={{ background: brand ? `${brand}22` : "rgb(var(--accent) / 0.14)" }}
-      >
-        <Icon size={20} color={brand} className={brand ? "" : "text-accent"} aria-hidden="true" />
-      </span>
-      {name}
-    </span>
+    <div className="skill-card" style={{ "--brand": color }}>
+      <Icon aria-hidden="true" className="skill-logo" />
+      <span>{name}</span>
+    </div>
   );
 }

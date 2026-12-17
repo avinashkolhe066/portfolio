@@ -112,7 +112,7 @@ export default function CommandPalette() {
                 }}
                 onKeyDown={onInputKey}
                 placeholder="Jump to a section, switch theme, open a link"
-                className="w-full bg-transparent py-4 text-base outline-none placeholder:text-muted"
+                className="w-full bg-transparent py-4 outline-none placeholder:text-muted"
               />
             </div>
             <ul data-lenis-prevent className="max-h-[50vh] overflow-y-auto overscroll-contain p-2">

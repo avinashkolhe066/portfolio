@@ -43,14 +43,17 @@ export const skills = {
 };
 
 export const certifications = [
-  { title: "Generative AI Certification", by: "IBM", date: "February 2026" },
-  { title: "The Joy of Computing Using Python", by: "NPTEL", date: "" },
-  { title: "Cloud Computing", by: "NPTEL", date: "" },
+  { title: "Generative AI Certification", by: "IBM", date: "February 2026", topic: "ai" },
+  { title: "The Joy of Computing Using Python", by: "NPTEL", date: "", topic: "python" },
+  { title: "Cloud Computing", by: "NPTEL", date: "", topic: "cloud" },
 ];
 
 export const projects = [
   {
     title: "Agentic AI",
+    emphasis: "AI",
+    category: "Document AI",
+    summary: "Ask questions about your documents, get answers with citations, and generate quizzes.",
     slug: "rag-platform", // screenshot file: public/projects/rag-platform.png
     subtitle: "AI document intelligence and operations system",
     year: "2026",
@@ -64,6 +67,9 @@ export const projects = [
   },
   {
     title: "EduVerify",
+    emphasis: "Verify",
+    category: "Computer vision",
+    summary: "Read handwritten assignments, check their authenticity, and flag possible plagiarism.",
     slug: "eduverify", // screenshot file: public/projects/eduverify.png
     subtitle: "AI-powered handwriting recognition system",
     year: "2026", // write "In progress, 2026" to show the "Now building" chip

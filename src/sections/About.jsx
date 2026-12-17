@@ -31,10 +31,10 @@ export default function About() {
       <div className="grid gap-12 md:grid-cols-[1.35fr_1fr] md:gap-16">
         <div>
           <Reveal>
-            <p className="text-2xl font-medium leading-snug tracking-tight sm:text-3xl">{lead}</p>
+            <p className="text-xl font-medium leading-snug tracking-tight sm:text-3xl">{lead}</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="mt-6 text-lg leading-relaxed text-muted">{second}</p>
+            <p className="mt-4 leading-relaxed text-muted sm:mt-6 sm:text-lg sm:leading-relaxed">{second}</p>
           </Reveal>
 
           <Reveal delay={0.14} className="mt-10 sm:mt-12">

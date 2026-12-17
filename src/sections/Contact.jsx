@@ -8,7 +8,7 @@ import SectionHeading from "../components/ui/SectionHeading";
 const KEY = import.meta.env.VITE_WEB3FORMS_KEY; // set in .env (see steps)
 
 const field =
-  "block w-full min-w-0 rounded-2xl border border-line bg-card/80 px-4 py-3 text-base outline-none transition-colors focus:border-accent";
+  "block w-full min-w-0 rounded-2xl border border-line bg-card/80 px-4 py-3 outline-none transition-colors focus:border-accent";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -78,12 +78,12 @@ export default function Contact() {
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
         <Reveal className="min-w-0 space-y-3 md:space-y-5">
-          <div className="flex items-center gap-3 rounded-2xl border border-line bg-card/80 py-3 pl-4 pr-2">
+          <div className="flex items-center gap-2 rounded-2xl border border-line bg-card/80 py-2 pl-3 pr-2 sm:gap-3 sm:py-3 sm:pl-4">
             <Mail className="shrink-0 text-accent" size={20} />
-            <a href={`mailto:${profile.email}`} className="min-w-0 flex-1 break-all text-[15px] leading-snug hover:underline sm:text-base">
+            <a href={`mailto:${profile.email}`} className="min-w-0 flex-1 break-all leading-snug hover:underline sm:text-base">
               {profile.email}
             </a>
-            <button onClick={copy} aria-label="Copy email address" className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-line">
+            <button onClick={copy} aria-label="Copy email address" className="grid size-10 min-h-[40px] min-w-[40px] place-items-center rounded-full transition hover:bg-line">
               {copied ? <Check size={18} className="text-emerald-500" /> : <Copy size={18} />}
             </button>
           </div>

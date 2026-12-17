@@ -1,198 +1,196 @@
 import { useRef, useState } from "react";
-import { Award, Code2, Monitor, Server, Brain, Wrench } from "lucide-react";
-import TechChip from "../components/ui/TechChip";
+import { m, useInView, useReducedMotion } from "framer-motion";
+import { ArrowRight, Award, Cloud, Sparkles } from "lucide-react";
+import { SiPython } from "react-icons/si";
+import { TechCard } from "../components/ui/TechChip";
 import { certifications } from "../data/portfolio";
 import Reveal from "../components/ui/Reveal";
+import "./Skills.css";
 
 // Edit this list to change what shows up. Content comes from the resume.
 const groups = [
   {
     label: "Languages",
-    icon: Code2,
     items: ["JavaScript", "Python", "SQL"],
   },
   {
     label: "Frontend",
-    icon: Monitor,
     items: ["React.js", "HTML", "CSS", "Tailwind CSS"],
   },
   {
     label: "Backend",
-    icon: Server,
     items: ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "Socket.IO", "MongoDB", "MySQL"],
   },
   {
     label: "AI / ML",
-    icon: Brain,
     items: ["OpenAI API", "Gemini API", "RAG Pipelines", "Ollama", "TrOCR", "DINOv2", "ChromaDB"],
   },
   {
     label: "Tools",
-    icon: Wrench,
     items: ["Git", "Postman", "VS Code", "Claude Code", "GitHub Copilot"],
   },
 ];
 
-const css = `
-@keyframes skill-rise {
-  from { opacity: 0; transform: translateY(12px) scale(.96); }
-  to   { opacity: 1; transform: none; }
-}
-.skill-rise { animation: skill-rise .45s cubic-bezier(.2,.7,.2,1) backwards; }
-@media (prefers-reduced-motion: reduce) { .skill-rise { animation: none; } }
-`;
+const topics = {
+  ai: { Icon: Sparkles, color: "text-violet-600 [[data-theme=dark]_&]:text-violet-300" },
+  python: { Icon: SiPython, color: "text-amber-700 [[data-theme=dark]_&]:text-amber-300" },
+  cloud: { Icon: Cloud, color: "text-sky-600 [[data-theme=dark]_&]:text-sky-300" },
+};
 
-// Keycap colors follow the selected theme.
-const mix = (pct, base) => `color-mix(in srgb, rgb(var(--fg)) ${pct}%, ${base})`;
-const keyTop = `linear-gradient(180deg, ${mix(20, "rgb(var(--card))")}, ${mix(9, "rgb(var(--card))")})`;
-const keySide = mix(5, "rgb(var(--bg))");
-const keyTopOn = "linear-gradient(180deg, rgb(var(--accent)), color-mix(in srgb, rgb(var(--accent)) 78%, black))";
+function Certifications() {
+  const reduced = useReducedMotion();
+  return (
+    <section aria-labelledby="certifications-title" className="mt-12 sm:mt-16">
+      <h3 id="certifications-title" className="mb-5 text-xl font-semibold tracking-tight sm:mb-6 sm:text-2xl">
+        Certifications
+      </h3>
+      <ul className="grid gap-3 md:grid-cols-3 md:gap-5">
+        {certifications.map(({ title, by, date, topic }, index) => {
+          const { Icon, color } = topics[topic] ?? { Icon: Award, color: "text-accent" };
+          return (
+            <m.li
+              key={title}
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: index * 0.09, ease: [0.22, 1, 0.36, 1] }}
+              className={color}
+            >
+              <div className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-line bg-card/75 p-4 transition duration-300 hover:border-current motion-safe:hover:-translate-y-1 md:flex-col md:items-start md:gap-6 md:p-5 lg:p-6">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 160 100"
+                  fill="none"
+                  stroke="currentColor"
+                  className="pointer-events-none absolute -right-3 -top-2 w-32 opacity-10 transition duration-700 group-hover:opacity-30 motion-safe:group-hover:-translate-x-2 motion-safe:group-hover:scale-110 md:w-44 md:opacity-25"
+                >
+                  {Array.from({ length: 14 }, (_, i) => (
+                    <path key={i} d={`M${i * 6} 0 C${40 + i * 6} 85 110 ${-35 + i * 7} 170 ${22 + i * 6}`} />
+                  ))}
+                </svg>
+                <span aria-hidden="true" className="relative grid size-11 shrink-0 place-items-center motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110 md:size-12">
+                  <span className="absolute inset-0 rounded-full bg-current opacity-10" />
+                  <Icon className="size-6" />
+                </span>
+                <div className="relative flex flex-1 flex-col">
+                  <h4 className="mb-1 text-balance font-semibold leading-snug tracking-tight text-fg md:mb-3 md:text-lg md:leading-snug">{title}</h4>
+                  <p className="mt-auto flex flex-wrap items-center gap-x-2 text-sm text-muted">
+                    {by}
+                    {date && (
+                      <>
+                        <span aria-hidden="true" className="size-1 rounded-full bg-current" />
+                        {date}
+                      </>
+                    )}
+                  </p>
+                </div>
+              </div>
+            </m.li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+// Keep an incomplete last row centered in its own arc.
+function position(index, count, columns) {
+  const rowStart = Math.floor(index / columns) * columns;
+  const rowLength = Math.min(columns, count - rowStart);
+  return (index - rowStart) - (rowLength - 1) / 2;
+}
+
+function SkillCards({ items }) {
+  const deck = useRef(null);
+  const visible = useInView(deck, { once: true });
+  const count = items.length;
+  const columns = count === 5 ? 3 : Math.min(4, count);
+  const compact = count === 4 ? 2 : Math.min(3, count);
+
+  return (
+    <ul
+      ref={deck}
+      className="skill-deck"
+      data-visible={visible}
+      data-count={count}
+      style={{ "--columns": columns, "--compact-columns": compact }}
+    >
+      {items.map((name, i) => (
+        <li
+          key={name}
+          style={{
+            animationDelay: `${i * 48}ms`,
+            "--position": position(i, count, columns),
+            "--compact-position": position(i, count, compact),
+          }}
+        >
+          <TechCard name={name} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Skills() {
   const [active, setActive] = useState(0);
   const tabs = useRef([]);
+  const reduced = useReducedMotion();
   const group = groups[active];
 
-  // Left / Right arrow keys move between keys
-  const onKeyDown = (e, i) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const next = (i + (e.key === "ArrowRight" ? 1 : groups.length - 1)) % groups.length;
+  function onKeyDown(event, index) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const count = groups.length;
+    let next;
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown": next = (index + 1) % count; break;
+      case "ArrowLeft":
+      case "ArrowUp": next = (index + count - 1) % count; break;
+      case "Home": next = 0; break;
+      case "End": next = count - 1; break;
+      default:
+        if (!/^[1-5]$/.test(event.key)) return;
+        next = Number(event.key) - 1;
+    }
+    event.preventDefault();
     setActive(next);
     tabs.current[next]?.focus();
-  };
+  }
 
   return (
     <div className="mt-16 sm:mt-24">
-      <style>{css}</style>
-
-      <Reveal>
-        <h3 className="text-xl font-semibold sm:text-2xl">What I work with</h3>
-        <p className="mt-2 text-muted">Pick a key to explore my skills.</p>
+      <Reveal y={reduced ? 0 : 16}>
+        <h3 id="skills-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          What I <em className="font-serif font-bold text-accent">work with</em>
+        </h3>
       </Reveal>
-
-      <Reveal className="mt-6 sm:mt-8">
-        <div
-          className="relative overflow-hidden rounded-[28px] border border-line px-3 pb-10 pt-10 sm:px-10 sm:pb-12 sm:pt-14"
-          style={{
-            background:
-              "radial-gradient(110% 70% at 50% 0%, rgb(var(--accent) / 0.12), transparent 60%), rgb(var(--card) / 0.75)",
-          }}
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage: "radial-gradient(rgb(var(--fg) / 0.08) 1px, transparent 1px)",
-              backgroundSize: "22px 22px",
-              maskImage: "radial-gradient(ellipse at 50% 40%, black 25%, transparent 75%)",
-            }}
-          />
-
-          <div className="relative mx-auto max-w-2xl">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute top-1/2 h-24 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/40 blur-3xl transition-[left] duration-300 sm:h-28 sm:w-40"
-              style={{ left: `${((active + 0.5) / groups.length) * 100}%` }}
-            />
-            <div role="tablist" aria-label="Skill categories" className="relative grid grid-cols-5">
-              {groups.map((g, i) => {
-                const on = i === active;
-                const Icon = g.icon;
-                return (
-                  <button
-                    key={g.label}
-                    ref={(el) => (tabs.current[i] = el)}
-                    role="tab"
-                    id={`skill-tab-${i}`}
-                    aria-selected={on}
-                    aria-controls="skill-panel"
-                    tabIndex={on ? 0 : -1}
-                    onClick={() => setActive(i)}
-                    onKeyDown={(e) => onKeyDown(e, i)}
-                    className="group flex min-w-0 flex-col items-center px-1 focus:outline-none sm:px-2.5"
-                  >
-                    <span className="relative mb-2 block aspect-square w-full max-w-[104px] sm:mb-2.5">
-                      <span
-                        aria-hidden
-                        className="absolute inset-0 rounded-[14px] sm:rounded-[20px]"
-                        style={{
-                          background: on ? "color-mix(in srgb, rgb(var(--accent)) 55%, black)" : keySide,
-                          transform: "translateY(7px)",
-                          boxShadow: "0 12px 20px rgb(0 0 0 / 0.35)",
-                        }}
-                      />
-                      <span
-                        className={`absolute inset-0 grid place-items-center rounded-[14px] border transition-all duration-150 group-active:translate-y-[6px] group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-bg sm:rounded-[20px] ${
-                          on
-                            ? "translate-y-[5px] border-white/30 text-bg"
-                            : "border-white/10 text-fg group-hover:-translate-y-[3px]"
-                        }`}
-                        style={{
-                          background: on ? keyTopOn : keyTop,
-                          boxShadow: on
-                            ? "inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -3px 6px rgb(0 0 0 / 0.2), 0 0 34px rgb(var(--accent) / 0.55)"
-                            : "inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -3px 6px rgb(0 0 0 / 0.25)",
-                        }}
-                      >
-                        <span
-                          aria-hidden
-                          className="absolute inset-[6px] rounded-[10px] sm:inset-[8px] sm:rounded-[14px]"
-                          style={{
-                            background: "radial-gradient(120% 120% at 50% 0%, rgb(255 255 255 / 0.10), transparent 60%)",
-                            boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.06)",
-                          }}
-                        />
-                        <span className="absolute left-2 top-1.5 text-[10px] font-semibold opacity-70 max-[420px]:hidden sm:left-3.5 sm:top-2.5 sm:text-xs">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <Icon className="relative h-6 w-6 sm:h-9 sm:w-9" strokeWidth={1.5} />
-                      </span>
-                    </span>
-                    <span className={`mt-1 text-[11px] max-[380px]:text-[10px] font-medium transition-colors sm:text-sm ${on ? "text-fg" : "text-muted group-hover:text-fg"}`}>
-                      {g.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="relative mx-auto mt-9 h-px w-40 bg-gradient-to-r from-transparent via-accent to-transparent sm:mt-12">
-            <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_rgb(var(--accent))]" />
-          </div>
-          <div
-            key={active}
-            id="skill-panel"
-            role="tabpanel"
-            aria-labelledby={`skill-tab-${active}`}
-            className="relative mx-auto mt-9 flex min-h-[12rem] max-w-3xl flex-wrap content-start justify-center gap-3 sm:mt-10 sm:min-h-[8rem]"
-          >
-            {group.items.map((name, i) => (
-              <TechChip key={name} name={name} className="skill-rise" style={{ animationDelay: `${i * 55}ms` }} />
-            ))}
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal className="mt-12 sm:mt-16">
-        <h3 className="mb-5 text-xl font-semibold sm:mb-6 sm:text-2xl">Certifications</h3>
-      </Reveal>
-      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
-        {certifications.map((c, i) => (
-          <Reveal key={c.title} delay={i * 0.05} className="h-full">
-            <div className="flex h-full items-start gap-4 rounded-3xl border border-line bg-card/80 p-5 transition-colors hover:border-accent/50 sm:p-6">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
-                <Award size={20} />
+      <div className="skills-showcase">
+        <div role="tablist" aria-labelledby="skills-title" className="skill-categories">
+          {groups.map(({ label }, i) => (
+            <button
+              key={label}
+              ref={(el) => { tabs.current[i] = el; }}
+              role="tab"
+              id={`skill-tab-${i}`}
+              aria-selected={active === i}
+              aria-controls="skill-panel"
+              tabIndex={active === i ? 0 : -1}
+              onClick={() => setActive(i)}
+              onKeyDown={(event) => onKeyDown(event, i)}
+            >
+              <span aria-hidden="true" className="hidden font-mono text-xs md:block">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <div className="min-w-0">
-                <p className="font-semibold">{c.title}</p>
-                <p className="text-muted">{[c.by, c.date].filter(Boolean).join(", ")}</p>
-              </div>
-            </div>
-          </Reveal>
-        ))}
+              {label}
+              <ArrowRight aria-hidden="true" className="ml-auto hidden size-5 md:block" />
+            </button>
+          ))}
+        </div>
+        <div id="skill-panel" role="tabpanel" aria-labelledby={`skill-tab-${active}`} tabIndex={0}>
+          <SkillCards key={group.label} items={group.items} />
+        </div>
       </div>
+      <Certifications />
     </div>
   );
 }

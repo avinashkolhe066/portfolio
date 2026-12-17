@@ -90,7 +90,7 @@ export default function Dock() {
       >
         <div
           ref={barRef}
-          className="relative h-[68px] rounded-full [@media(max-height:480px)]:h-[56px] shadow-[0_5px_0_#09090b,0_18px_30px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.09)]"
+          className="relative h-16 rounded-full sm:h-[68px] [@media(max-height:480px)]:h-[56px] shadow-[0_5px_0_#09090b,0_18px_30px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.09)]"
           style={{ background: "linear-gradient(180deg,#2c2c30,#1b1b1e)" }}
         >
           {/* tab fill + glowing outline, clipped to the pill shape */}
@@ -137,7 +137,7 @@ export default function Dock() {
                   className="relative min-w-0 flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                 >
                   <span className="flex h-full flex-col items-center justify-center gap-1">
-                    <Icon size={20} strokeWidth={on ? 2.4 : 1.8} className={`transition-colors duration-300 ${on ? "text-accent" : "text-zinc-300"}`} />
+                    <Icon size={20} strokeWidth={on ? 2.4 : 1.8} className={`transition-colors duration-300 max-sm:size-5 ${on ? "text-accent" : "text-zinc-300"}`} />
                     <span className={`text-[10px] font-medium leading-none transition-colors duration-300 max-[359px]:text-[9px] max-[319px]:hidden sm:text-xs [@media(max-height:480px)]:hidden ${on ? "text-white" : "text-zinc-400"}`}>{label}</span>
                   </span>
                   {id === "contact" && !on && (

@@ -59,7 +59,7 @@ export default function Hero() {
         className="pointer-events-none absolute -left-48 -top-48 -z-10 h-[560px] w-[560px] rounded-full opacity-20 blur-3xl"
         style={{ background: "radial-gradient(circle, rgb(var(--accent)), transparent 70%)" }}
       />
-      <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-5 pb-32 pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-8 px-5 pb-12 pt-14 sm:gap-12 sm:pb-32 sm:pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         {/* LEFT: text */}
         <div>
           <div className="hero-rise flex flex-wrap items-center gap-3 text-sm">
@@ -73,21 +73,21 @@ export default function Hero() {
           </div>
 
           <h1
-            className="hero-rise mt-8 text-5xl font-semibold leading-[1.02] tracking-tight text-fg sm:text-6xl lg:text-7xl"
+            className="hero-rise mt-6 text-[clamp(2.25rem,9vw,3rem)] font-semibold leading-[1.1] tracking-tight text-fg max-sm:text-balance sm:mt-8 sm:text-6xl lg:text-7xl"
             style={{ animationDelay: "80ms" }}
           >
             I build modern web applications with intelligent solutions.
           </h1>
 
           <p
-            className="hero-rise mt-7 max-w-xl text-lg leading-relaxed text-muted"
+            className="hero-rise mt-4 max-w-xl leading-relaxed text-muted sm:mt-7 sm:text-lg sm:leading-relaxed"
             style={{ animationDelay: "160ms" }}
           >
             Full-Stack Developer focused on React, clean user interfaces, reliable backend systems and AI-powered applications.
           </p>
 
           <div
-            className="hero-rise mt-9 flex flex-wrap items-center gap-3"
+            className="hero-rise mt-6 grid grid-cols-2 items-center gap-2 sm:mt-9 sm:flex sm:flex-wrap sm:gap-3"
             style={{ animationDelay: "240ms" }}
           >
             <a
@@ -96,7 +96,7 @@ export default function Hero() {
                 event.preventDefault();
                 scrollToId("contact");
               }}
-              className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-bg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-accent px-2 py-2.5 font-semibold text-bg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-2.5 sm:px-6 sm:py-3.5"
             >
               <Mail />
               Get in touch
@@ -107,7 +107,7 @@ export default function Hero() {
                 event.preventDefault();
                 scrollToId("projects");
               }}
-              className="inline-flex items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-6 py-3.5 text-base font-semibold text-fg transition hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-2 py-2.5 font-semibold text-fg transition hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-6 sm:py-3.5"
             >
               View projects
               <ArrowUpRight />
@@ -115,7 +115,7 @@ export default function Hero() {
             <a
               href={profile.resume}
               download="Avinash_Kolhe_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full px-4 py-3.5 text-base font-semibold text-fg transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="col-span-2 inline-flex min-h-[44px] items-center justify-self-center gap-2 rounded-full px-4 py-2 font-semibold text-fg transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:py-3.5"
             >
               Download CV
               <Download />
@@ -123,14 +123,14 @@ export default function Hero() {
           </div>
 
           <div
-            className="hero-rise mt-12 flex max-w-xl items-center gap-3 border-t border-line pt-6 sm:gap-5"
+            className="hero-rise mt-5 flex max-w-xl items-center gap-3 border-t border-line pt-4 sm:mt-12 sm:gap-5 sm:pt-6"
             style={{ animationDelay: "320ms" }}
           >
             <span className="text-sm text-muted">Core stack</span>
             <ul className="flex flex-wrap items-center gap-3 text-fg sm:gap-4">
               {STACK.map((name) => (
                 <li key={name} title={name}>
-                  <TechIcon name={name} size={24} role="img" aria-label={name} />
+                  <TechIcon name={name} size={24} className="max-sm:size-6" role="img" aria-label={name} />
                 </li>
               ))}
             </ul>
@@ -139,7 +139,7 @@ export default function Hero() {
 
         {/* RIGHT: photo card */}
         <div
-          className="hero-rise relative aspect-[4/5] w-full max-w-md justify-self-center overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-fg/[0.06] to-bg lg:justify-self-end"
+          className="hero-rise relative aspect-[4/5] w-full max-w-xs justify-self-center overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-fg/[0.06] to-bg sm:max-w-md lg:justify-self-end"
           style={{ animationDelay: "200ms" }}
         >
           <div aria-hidden="true" className="absolute inset-x-0 bottom-20 top-0 grid place-items-center">

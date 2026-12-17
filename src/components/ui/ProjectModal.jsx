@@ -1,124 +1,166 @@
-import { useEffect, useRef } from "react";
-import { m } from "framer-motion";
-import { X, ChevronRight, CalendarDays, Check, Layers } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
+import { m, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, BadgeCheck, Brain, FileSearch, Fingerprint, ScanText, Search, Upload, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { TechIcon } from "./TechChip";
+import ProjectPreview, { ProjectTitle } from "./ProjectPreview";
 
-// Centered popup with the big image and the project details.
-// It uses its own solid dark colors, so it looks the same in Light, Dark and Live themes.
-export default function ProjectModal({ project: p, flow, image, alt, onClose }) {
-  const closeRef = useRef(null);
+const flows = {
+  "rag-platform": [
+    [Upload, "Upload a document"],
+    [Search, "Retrieve relevant passages"],
+    [Brain, "Ask Ollama or Gemini"],
+    [BadgeCheck, "Get a cited answer or quiz"],
+  ],
+  eduverify: [
+    [ScanText, "Read handwriting", "TrOCR"],
+    [Fingerprint, "Check authenticity", "DINOv2"],
+    [FileSearch, "Find matching text", "ChromaDB"],
+  ],
+};
 
-  useEffect(() => {
-    const opener = document.activeElement; // give focus back to the button that opened the popup
-    closeRef.current?.focus();
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-
-    // Freeze the page behind the popup (including the desktop smooth-scroll)
-    const prev = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    window.__lenis?.stop();
-
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = prev;
-      window.__lenis?.start();
-      opener?.focus?.();
-    };
-  }, [onClose]);
-
+function ProjectDetails({ project, onClose }) {
   return (
-    <m.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      onClick={onClose}
-      className="fixed inset-0 z-[65] flex items-center justify-center bg-black/75 p-3 sm:p-6"
-    >
-      <m.div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="project-modal-title"
-        initial={{ opacity: 0, scale: 0.96, y: 14 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 14 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b1020] text-white shadow-2xl"
-      >
-        <button
-          ref={closeRef}
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
+    <>
+      <div className="sticky top-0 z-10 flex items-center justify-between bg-bg py-2 pl-5 pr-3 sm:pl-10 md:absolute md:inset-x-0 md:bg-transparent md:pr-5 md:pt-5">
+        <div className="project-accent flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] sm:gap-3 sm:text-xs sm:tracking-[0.16em]">
+          <span className="h-px w-6 bg-current" /> {project.category}
+          <span className="text-muted">/ {project.year}</span>
+        </div>
+        <button onClick={onClose} aria-label="Close project"
+          className="grid size-11 min-h-[40px] min-w-[40px] place-items-center rounded-full border border-line bg-bg/90 transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <X size={20} />
         </button>
-
-        {/* data-lenis-prevent keeps wheel scrolling inside the popup on desktop */}
-        <div data-lenis-prevent className="overflow-y-auto overscroll-contain">
-          <div className="bg-[#050a1f]">
-            <img src={image} alt={alt} className="mx-auto block max-h-[40svh] w-auto max-w-full" decoding="async" />
-          </div>
-
-          <div className="p-5 sm:p-8">
-            <p className="font-mono text-[11px] tracking-[0.25em] text-white/70">PROJECT DETAILS</p>
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <h3 id="project-modal-title" className="text-2xl font-bold tracking-tight sm:text-4xl">
-                {p.title}
-              </h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-xs text-white/70">
-                <CalendarDays size={13} /> {p.year}
-              </span>
-            </div>
-            <p className="mt-1 text-base text-white/70 sm:text-lg">{p.subtitle}</p>
-
-            <p className="mt-6 font-mono text-[11px] tracking-[0.25em] text-white/50">HOW IT WORKS</p>
-            <div className="mt-3 flex flex-wrap items-center gap-y-2 text-[13px] sm:text-sm">
-              {flow.map(([label, Icon], i) => (
-                <span key={label} className="flex items-center gap-1.5 pr-1.5">
-                  <span className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-white/80">
-                    <Icon size={14} className="shrink-0 text-blue-400" />
-                    {label}
-                  </span>
-                  {i < flow.length - 1 && <ChevronRight size={14} className="text-white/40" />}
-                </span>
-              ))}
-            </div>
-
-            <ul className="mt-6 space-y-3 text-[15px] text-white/75 sm:text-base">
-              {p.points.map((pt) => (
-                <li key={pt} className="flex gap-3">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-blue-500/20 text-blue-400">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {p.stack.map((s) => (
-                <span key={s} className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs sm:text-[13px]">
-                  <TechIcon name={s} fallback={Layers} size={14} className="shrink-0" />
-                  {s}
-                </span>
-              ))}
-            </div>
-
-            <a
-              href={p.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-white/90 active:scale-95 sm:w-auto"
-            >
-              <FaGithub size={16} /> View source
-            </a>
-          </div>
+      </div>
+      <header className="relative isolate overflow-hidden border-b border-line px-5 pb-6 pt-1 sm:px-10 md:pb-9 md:pt-[4.5rem]">
+        <div aria-hidden className="absolute inset-y-0 right-0 -z-10 hidden w-[45%] items-center md:flex [&>div]:w-full [&>div]:border-transparent [mask-image:linear-gradient(to_right,transparent,black_40%,black_75%,transparent)]">
+          <ProjectPreview slug={project.slug} />
         </div>
-      </m.div>
-    </m.div>
+        <h2 id="project-modal-title" className="text-[clamp(2.6rem,8vw,5rem)] leading-[1.08]">
+          <ProjectTitle project={project} />
+        </h2>
+        <p className="mt-3 text-balance leading-relaxed text-muted sm:text-lg md:max-w-[56%]">{project.subtitle}</p>
+      </header>
+
+      <div className="grid gap-6 px-5 py-6 sm:px-10 sm:py-8 md:grid-cols-[1.4fr_1fr] md:gap-10">
+        <section>
+          <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">Inside the project</h3>
+          <ul className="mt-4 space-y-3">
+            {project.points.map((point, i) => (
+              <li key={point} className="flex gap-3 leading-relaxed text-muted sm:text-[0.9375rem]">
+                <span aria-hidden className="project-accent mt-1 font-mono text-xs">0{i + 1}</span>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="md:border-l md:border-line md:pl-8">
+          <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">How it works</h3>
+          <ol className="mt-4">
+            {flows[project.slug].map(([Icon, label, tool]) => (
+              <li key={label} className="relative flex items-center gap-3 pb-3 last:pb-0 [&:not(:last-child)]:before:absolute before:bottom-0 before:left-4 before:top-8 before:w-px before:bg-line">
+                <span className="project-accent grid size-8 shrink-0 place-items-center rounded-full border border-line bg-card">
+                  <Icon className="size-4" />
+                </span>
+                <span className="text-sm font-medium">{label}
+                  {tool && <span className="block font-mono text-xs text-muted">{tool}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <div className="flex flex-col gap-5 border-t border-line px-5 py-5 sm:px-10 sm:py-6 md:flex-row md:items-center md:justify-between">
+        <ul aria-label="Technologies" className="flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-muted">
+          {project.stack.map((tech) => (
+            <li key={tech} className="inline-flex items-center gap-1.5">
+              <TechIcon name={tech} size={15} />{tech}
+            </li>
+          ))}
+        </ul>
+        <a href={project.repo} target="_blank" rel="noreferrer"
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-semibold text-bg transition-opacity hover:opacity-85">
+          <FaGithub size={17} /> View source <ArrowUpRight size={16} />
+        </a>
+      </div>
+    </>
+  );
+}
+
+export default function ProjectModal({ project, rect, onClose }) {
+  const dialog = useRef(null);
+  const ready = useRef(false);
+  const reduced = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    window.__lenis?.stop();
+    element.showModal();
+    element.querySelector("button").focus({ preventScroll: true });
+    return () => {
+      element.close();
+      root.style.overflow = prev;
+      window.__lenis?.start();
+    };
+  }, []);
+
+  // Both faces travel from the illustration's center to the viewport center.
+  // They meet edge-on halfway through the turn and reverse on close.
+  const from = {
+    x: rect.left + rect.width / 2 - window.innerWidth / 2,
+    y: rect.top + rect.height / 2 - window.innerHeight / 2,
+  };
+  const direction = from.x > 0 ? -1 : 1;
+  const transition = { duration: reduced ? 0.12 : 0.68, ease: [0.45, 0, 0.15, 1] };
+  const folded = reduced ? { opacity: 0 } : { ...from, rotateY: 180 * direction, scale: 0.65 };
+  const face = { transformPerspective: 1800, backfaceVisibility: "hidden" };
+
+  return (
+    <dialog
+      ref={dialog}
+      data-project={project.slug}
+      aria-labelledby="project-modal-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden bg-transparent p-0 text-fg backdrop:bg-transparent"
+    >
+      <m.div
+        className="absolute inset-0 bg-black/65 backdrop-blur-sm"
+        onAnimationComplete={() => { ready.current = true; }}
+        onClick={() => { if (ready.current) onClose(); }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+        transition={transition}
+      />
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-3 sm:p-6">
+        {!reduced && (
+          <m.div
+            aria-hidden="true"
+            className="absolute"
+            style={{ ...face, width: rect.width }}
+            initial={{ ...from, rotateY: 0, scale: 1 }}
+            animate={{ x: 0, y: 0, rotateY: -180 * direction, scale: 1.35 }}
+            exit={{ ...from, rotateY: 0, scale: 1 }}
+            transition={transition}
+          >
+            <ProjectPreview slug={project.slug} />
+          </m.div>
+        )}
+        <m.div
+          style={face}
+          initial={folded}
+          animate={reduced ? { opacity: 1 } : { x: 0, y: 0, rotateY: 0, scale: 1 }}
+          exit={folded}
+          transition={transition}
+          className="pointer-events-auto relative w-full max-w-5xl overflow-hidden rounded-3xl border border-line bg-bg shadow-2xl"
+        >
+          <div data-lenis-prevent className="relative max-h-[90dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+            <ProjectDetails project={project} onClose={onClose} />
+          </div>
+        </m.div>
+      </div>
+    </dialog>
   );
 }
