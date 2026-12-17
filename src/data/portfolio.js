@@ -77,8 +77,24 @@ export const projects = [
   },
 ];
 
-export const achievements = [
-  { title: "First Runner-Up", detail: "GenAI Competition, ICAIM event: a competitive AI/ML build-and-pitch challenge." },
-  { title: "Participant", detail: "IndiaNext 2026 Hackathon: built a team software solution under time constraints." },
-  { title: "Active member", detail: "College Coding Club: collaborative software development and technical projects." },
-];
+export const achievements = {
+  award: {
+    title: "First Runner-Up",
+    event: "ICAIM GenAI Competition",
+    detail: "Built and pitched an AI/ML solution.",
+  },
+  activities: [
+    {
+      type: "hackathon",
+      title: "IndiaNext 2026 Hackathon",
+      role: "Participant",
+      detail: "Built software with a team under a tight deadline.",
+    },
+    {
+      type: "club",
+      title: "College Coding Club",
+      role: "Active member",
+      detail: "I work with fellow students on shared software projects.",
+    },
+  ],
+};

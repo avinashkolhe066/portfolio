@@ -1,79 +1,160 @@
-import { m } from "framer-motion";
-import { Download, ArrowRight, Mail } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { TechIcon } from "../components/ui/TechChip";
 import { profile } from "../data/portfolio";
 import { scrollToId } from "../lib/scrollTo";
-import MagneticButton from "../components/ui/MagneticButton";
-import TypingText from "../components/ui/TypingText";
-import HeroBackground from "../components/background/HeroBackground";
-import ToolsMarquee from "../components/ui/ToolsMarquee";
 
-const headline = [{ t: "Building" }, { t: "Intelligent", serif: true }, { t: "Systems" }];
-const socials = [
-  [FaGithub, "GitHub", profile.github],
-  [FaLinkedin, "LinkedIn", profile.linkedin],
-  [Mail, "Email", `mailto:${profile.email}`],
-];
+const PHOTO = "/avinash.jpg"; // put your photo in /public and match the name
+
+const STACK = ["React", "Node.js", "Python", "FastAPI", "MongoDB", "GitHub"];
+
+const css = `
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-rise { animation: hero-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none; }
+}
+`;
+
+function ArrowUpRight() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  );
+}
+
+function Download() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+    </svg>
+  );
+}
+
+function Mail() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
+
+function Trophy() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+    </svg>
+  );
+}
 
 export default function Hero() {
   return (
-    <section id="home" className="relative flex min-h-svh flex-col items-center justify-center px-5 pb-28 pt-14 text-center sm:px-6">
-      <HeroBackground />
-      <div className="mb-6 flex animate-[fadeIn_0.6s_ease-out_both] items-center gap-2 rounded-full border border-line bg-card/80 px-3.5 py-1.5 text-xs text-muted sm:mb-8 sm:px-4 sm:text-sm">
-        <span className="h-2 w-2 rounded-full bg-emerald-500" /> Always Building, Always Learning
-      </div>
+    <section id="home" className="relative isolate overflow-hidden">
+      <style>{css}</style>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-48 -top-48 -z-10 h-[560px] w-[560px] rounded-full opacity-20 blur-3xl"
+        style={{ background: "radial-gradient(circle, rgb(var(--accent)), transparent 70%)" }}
+      />
+      <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-12 px-5 pb-32 pt-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        {/* LEFT: text */}
+        <div>
+          <div className="hero-rise flex flex-wrap items-center gap-3 text-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-3.5 py-1.5 font-medium text-fg">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Open to internships and fresher roles
+            </span>
+            <span className="text-muted">MCA student in Mumbai</span>
+          </div>
 
-      <h1 className="max-w-5xl text-[2.6rem] font-semibold leading-[1.1] tracking-tight min-[400px]:text-5xl sm:text-7xl lg:text-8xl">
-        {headline.map((w, k) => (
-          <span key={w.t} className="mr-2.5 inline-block overflow-hidden pb-2 align-bottom sm:mr-5">
-            <m.span
-              className={`inline-block ${w.serif ? "font-serif font-bold italic text-accent" : ""}`}
-              initial={{ y: "110%" }} animate={{ y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 + k * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {w.t}
-            </m.span>
-          </span>
-        ))}
-      </h1>
-
-      <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.6 }}
-        className="mt-6 max-w-2xl space-y-2 text-base text-muted sm:mt-8 sm:text-lg">
-        <p className="min-h-[3.25rem] sm:min-h-0">
-          I'm <span className="font-medium text-fg">{profile.firstName}</span>, a{" "}
-          <span className="font-medium text-fg"><TypingText words={profile.roles} /></span>
-        </p>
-        <p>{profile.intro}</p>
-        <p className="font-serif italic">{profile.accentLine}</p>
-      </m.div>
-
-      <div className="mt-8 flex w-full max-w-sm animate-[fadeIn_0.6s_0.7s_ease-out_both] flex-col items-stretch gap-3 sm:mt-10 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-        <MagneticButton href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }} className="bg-fg text-bg hover:opacity-90 sm:px-7">
-          Get in touch <ArrowRight size={16} />
-        </MagneticButton>
-        <MagneticButton href={profile.resume} download className="border border-line bg-card/80 text-fg hover:bg-card sm:px-7">
-          Download CV <Download size={16} />
-        </MagneticButton>
-      </div>
-
-      <div className="mt-8 flex animate-[fadeIn_0.6s_0.85s_ease-out_both] items-center gap-3 sm:mt-10">
-        {socials.map(([Icon, name, href]) => (
-          <a
-            key={name}
-            href={href}
-            target={href.startsWith("http") ? "_blank" : undefined}
-            rel="noreferrer"
-            aria-label={name}
-            title={name}
-            className="grid h-12 w-12 place-items-center rounded-full border border-line bg-card/80 text-muted transition hover:-translate-y-1.5 hover:scale-110 hover:border-accent hover:text-accent active:scale-95"
+          <h1
+            className="hero-rise mt-8 text-5xl font-semibold leading-[1.02] tracking-tight text-fg sm:text-6xl lg:text-7xl"
+            style={{ animationDelay: "80ms" }}
           >
-            <Icon size={20} />
-          </a>
-        ))}
-      </div>
+            I build modern web applications with intelligent solutions.
+          </h1>
 
-      <div className="-mx-5 mt-10 animate-[fadeIn_0.6s_1s_ease-out_both] self-stretch sm:-mx-6 sm:mt-12">
-        <ToolsMarquee />
+          <p
+            className="hero-rise mt-7 max-w-xl text-lg leading-relaxed text-muted"
+            style={{ animationDelay: "160ms" }}
+          >
+            Full-Stack Developer focused on React, clean user interfaces, reliable backend systems and AI-powered applications.
+          </p>
+
+          <div
+            className="hero-rise mt-9 flex flex-wrap items-center gap-3"
+            style={{ animationDelay: "240ms" }}
+          >
+            <a
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToId("contact");
+              }}
+              className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-bg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Mail />
+              Get in touch
+            </a>
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToId("projects");
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-fg/15 bg-fg/[0.03] px-6 py-3.5 text-base font-semibold text-fg transition hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              View projects
+              <ArrowUpRight />
+            </a>
+            <a
+              href={profile.resume}
+              download="Avinash_Kolhe_Resume.pdf"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-3.5 text-base font-semibold text-fg transition hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Download CV
+              <Download />
+            </a>
+          </div>
+
+          <div
+            className="hero-rise mt-12 flex max-w-xl items-center gap-3 border-t border-line pt-6 sm:gap-5"
+            style={{ animationDelay: "320ms" }}
+          >
+            <span className="text-sm text-muted">Core stack</span>
+            <ul className="flex flex-wrap items-center gap-3 text-fg sm:gap-4">
+              {STACK.map((name) => (
+                <li key={name} title={name}>
+                  <TechIcon name={name} size={24} role="img" aria-label={name} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* RIGHT: photo card */}
+        <div
+          className="hero-rise relative aspect-[4/5] w-full max-w-md justify-self-center overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-fg/[0.06] to-bg lg:justify-self-end"
+          style={{ animationDelay: "200ms" }}
+        >
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-20 top-0 grid place-items-center">
+            <span className="aspect-[503/280] w-1/2 bg-fg" style={{ mask: "url(/favicon.svg) center / contain no-repeat" }} />
+          </div>
+          <img
+            src={PHOTO}
+            alt="Avinash Kolhe"
+            className="relative h-full w-full object-cover object-top"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        </div>
       </div>
     </section>
   );

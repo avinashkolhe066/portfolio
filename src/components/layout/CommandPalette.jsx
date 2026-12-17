@@ -16,7 +16,6 @@ const sections = [
 const themes = [
   ["light", "Light"],
   ["dark", "Dark"],
-  ["live", "Live (time of day)"],
 ];
 
 // Press Ctrl+K (or Cmd+K on Mac) anywhere to open it.
@@ -126,7 +125,7 @@ export default function CommandPalette() {
                     onClick={() => run(c)}
                     onMouseEnter={() => setIdx(i)}
                     className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition-colors ${
-                      i === idx ? "bg-accent/15 text-accent" : ""
+                      i === idx ? "bg-accent/15 text-fg" : ""
                     }`}
                   >
                     <span>{c.label}</span>

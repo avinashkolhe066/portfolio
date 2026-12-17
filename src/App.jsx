@@ -2,7 +2,6 @@ import { useState } from "react";
 import { LazyMotion } from "framer-motion";
 import { ThemeProvider } from "./context/ThemeContext";
 import useSmoothScroll from "./hooks/useSmoothScroll";
-import LiveScene from "./components/background/LiveScene";
 import Dock from "./components/layout/Dock";
 import Preloader from "./components/layout/Preloader";
 import ScrollProgress from "./components/layout/ScrollProgress";
@@ -27,7 +26,6 @@ function Shell() {
       <ScrollProgress />
       <CustomCursor />
       <CommandPalette />
-      <LiveScene />
       <main>
         {ready && <Hero />}
         <About />

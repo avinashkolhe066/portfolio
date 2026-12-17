@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { m } from "framer-motion";
 import { X, ChevronRight, CalendarDays, Check, Layers } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { techIcon } from "./TechChip";
+import { TechIcon } from "./TechChip";
 
 // Centered popup with the big image and the project details.
 // It uses its own solid dark colors, so it looks the same in Light, Dark and Live themes.
@@ -64,7 +64,7 @@ export default function ProjectModal({ project: p, flow, image, alt, onClose }) 
           </div>
 
           <div className="p-5 sm:p-8">
-            <p className="font-mono text-[11px] tracking-[0.25em] text-blue-400">PROJECT DETAILS</p>
+            <p className="font-mono text-[11px] tracking-[0.25em] text-white/70">PROJECT DETAILS</p>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <h3 id="project-modal-title" className="text-2xl font-bold tracking-tight sm:text-4xl">
                 {p.title}
@@ -100,15 +100,12 @@ export default function ProjectModal({ project: p, flow, image, alt, onClose }) 
             </ul>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {p.stack.map((s) => {
-                const [Icon, color] = techIcon(s, Layers);
-                return (
-                  <span key={s} className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs sm:text-[13px]">
-                    <Icon size={14} color={color && color !== "currentColor" ? color : undefined} className="shrink-0" />
-                    {s}
-                  </span>
-                );
-              })}
+              {p.stack.map((s) => (
+                <span key={s} className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs sm:text-[13px]">
+                  <TechIcon name={s} fallback={Layers} size={14} className="shrink-0" />
+                  {s}
+                </span>
+              ))}
             </div>
 
             <a

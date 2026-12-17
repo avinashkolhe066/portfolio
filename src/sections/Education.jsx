@@ -20,12 +20,12 @@ export default function Education() {
             <span className="absolute -left-[2.75rem] top-1 grid h-6 w-6 place-items-center rounded-full border border-accent bg-bg sm:-left-[3.25rem]">
               <span className="h-2 w-2 rounded-full bg-accent" />
             </span>
-            <p className="text-sm font-medium text-accent">{e.year}</p>
+            <p className="font-mono text-sm text-muted">{e.year}</p>
             <h3 className="mt-1 text-xl font-semibold sm:text-2xl">{e.degree}</h3>
             <p className="mt-1 text-muted">
               {e.school}, {e.board}
             </p>
-            <span className="mt-3 inline-block rounded-full border border-line bg-card/80 px-3 py-1 text-sm">{e.score}</span>
+            {e.score && <span className="mt-3 inline-block rounded-full border border-line bg-card/80 px-3 py-1 text-sm">{e.score}</span>}
           </Reveal>
         ))}
       </div>

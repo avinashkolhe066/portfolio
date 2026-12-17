@@ -5,69 +5,91 @@ import {
 } from "lucide-react";
 import {
   SiReact, SiNodedotjs, SiExpress, SiMongodb, SiPython, SiFastapi, SiJavascript, SiGit,
-  SiSocketdotio, SiStripe, SiOllama, SiGooglegemini,
+  SiSocketdotio, SiStripe, SiOllama, SiGooglegemini, SiGithub, SiHtml5, SiTailwindcss,
+  SiJsonwebtokens, SiMysql, SiPostman, SiGithubcopilot, SiClaude,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa";
+import { RiOpenaiFill } from "react-icons/ri";
+import { VscVscode } from "react-icons/vsc";
+import { FaCss3Alt, FaJava } from "react-icons/fa";
 
-// [pattern, icon, brand color]. A null color means "use the theme accent". First match wins.
+// The first matching pattern determines the icon.
 const rules = [
-  [/mongodb/i, SiMongodb, "#47A248"],
-  [/express/i, SiExpress, "currentColor"],
-  [/react/i, SiReact, "#61DAFB"],
-  [/node/i, SiNodedotjs, "#5FA04E"],
-  [/fastapi/i, SiFastapi, "#009688"],
-  [/python/i, SiPython, "#3776AB"],
-  [/javascript/i, SiJavascript, "#F7DF1E"],
-  [/\bjava\b/i, FaJava, "#E76F00"],
-  [/\bsql\b/i, Database, null],
-  [/\bgit\b|version control/i, SiGit, "#F05032"],
-  [/socket/i, SiSocketdotio, "currentColor"],
-  [/stripe/i, SiStripe, "#635BFF"],
-  [/ollama/i, SiOllama, "currentColor"],
-  [/gemini/i, SiGooglegemini, "#8E75B2"],
-  [/trocr|\bocr\b/i, ScanText, null],
-  [/dinov2|computer vision/i, Eye, null],
-  [/chroma/i, Database, null],
-  [/vector/i, Network, null],
-  [/\brag\b|retrieval|semantic/i, Search, null],
-  [/llm/i, Brain, null],
-  [/prompt/i, Sparkles, null],
-  [/\bdsa\b/i, Binary, null],
-  [/\boop\b/i, Boxes, null],
-  [/secure api/i, Lock, null],
-  [/api integration/i, Plug, null],
-  [/api testing|unit testing/i, FlaskConical, null],
-  [/integration testing/i, ClipboardCheck, null],
-  [/restful|rest api/i, Webhook, null],
-  [/authentication/i, ShieldCheck, null],
-  [/rbac/i, KeyRound, null],
-  [/multi-tenant/i, Building2, null],
-  [/event-driven/i, Zap, null],
-  [/asynchronous/i, Timer, null],
-  [/database design/i, Database, null],
-  [/query/i, Gauge, null],
-  [/indexing/i, ListTree, null],
-  [/modell?ing/i, Workflow, null],
-  [/real-time/i, Radio, null],
-  [/debug/i, Bug, null],
-  [/agile/i, Repeat, null],
-  [/sdlc/i, RefreshCw, null],
-  [/mern/i, Layers, null],
+  [/github copilot/i, SiGithubcopilot],
+  [/github/i, SiGithub],
+  [/html/i, SiHtml5, "#e85b39"],
+  [/tailwind/i, SiTailwindcss, "#38bdf8"],
+  [/css/i, FaCss3Alt, "#3089cc"],
+  [/jwt/i, SiJsonwebtokens, "#d63aff"],
+  [/mysql/i, SiMysql, "#5598bc"],
+  [/openai/i, RiOpenaiFill],
+  [/postman/i, SiPostman, "#ff6c37"],
+  [/vs code/i, VscVscode, "#218cd9"],
+  [/claude/i, SiClaude, "#da7957"],
+  [/mongodb/i, SiMongodb, "#47a248"],
+  [/express/i, SiExpress],
+  [/react/i, SiReact, "#61dafb"],
+  [/node/i, SiNodedotjs, "#68a64a"],
+  [/fastapi/i, SiFastapi, "#12b3a1"],
+  [/python/i, SiPython, "#468ac1"],
+  [/javascript/i, SiJavascript, "#f7df1e"],
+  [/\bjava\b/i, FaJava, "#e76f00"],
+  [/\bsql\b/i, Database],
+  [/\bgit\b|version control/i, SiGit, "#f05032"],
+  [/socket/i, SiSocketdotio],
+  [/stripe/i, SiStripe, "#807bff"],
+  [/ollama/i, SiOllama],
+  [/gemini/i, SiGooglegemini, "#9487eb"],
+  [/trocr|\bocr\b/i, ScanText],
+  [/dinov2|computer vision/i, Eye],
+  [/chroma/i, Database],
+  [/vector/i, Network],
+  [/\brag\b|retrieval|semantic/i, Search],
+  [/llm/i, Brain],
+  [/prompt/i, Sparkles],
+  [/\bdsa\b/i, Binary],
+  [/\boop\b/i, Boxes],
+  [/secure api/i, Lock],
+  [/api integration/i, Plug],
+  [/api testing|unit testing/i, FlaskConical],
+  [/integration testing/i, ClipboardCheck],
+  [/restful|rest api/i, Webhook],
+  [/authentication/i, ShieldCheck],
+  [/rbac/i, KeyRound],
+  [/multi-tenant/i, Building2],
+  [/event-driven/i, Zap],
+  [/asynchronous/i, Timer],
+  [/database design/i, Database],
+  [/query/i, Gauge],
+  [/indexing/i, ListTree],
+  [/modell?ing/i, Workflow],
+  [/real-time/i, Radio],
+  [/debug/i, Bug],
+  [/agile/i, Repeat],
+  [/sdlc/i, RefreshCw],
+  [/mern/i, Layers],
 ];
 
-export function techIcon(name, Fallback = Sparkles) {
-  const hit = rules.find(([re]) => re.test(name));
-  return hit ? [hit[1], hit[2]] : [Fallback, null];
+export function TechIcon({ name, fallback = Sparkles, ...props }) {
+  const match = rules.find(([re]) => re.test(name));
+  const Icon = match?.[1] ?? fallback;
+  return <Icon color={match?.[2]} {...props} />;
 }
 
-// A pill with a matching icon: brand logo for known tech, a themed line icon for concepts.
-export default function TechChip({ name, fallback, className = "" }) {
-  const [Icon, color] = techIcon(name, fallback);
+export default function TechChip({ name, className = "", style }) {
+  const match = rules.find(([re]) => re.test(name));
+  const Icon = match?.[1] ?? Sparkles;
+  const brand = match?.[2];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/60 px-2.5 py-1.5 text-[13px] transition hover:-translate-y-0.5 hover:border-accent sm:gap-2 sm:px-3 sm:text-sm ${className}`}
+      className={`inline-flex items-center gap-3 rounded-2xl border border-line bg-bg/50 py-2 pl-2 pr-4 text-sm font-medium text-fg backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-[var(--glow)] hover:shadow-[0_12px_28px_-12px_var(--glow)] sm:text-base ${className}`}
+      style={{ ...style, "--glow": brand || "rgb(var(--accent))" }}
     >
-      <Icon size={15} color={color || undefined} className={color ? "shrink-0" : "shrink-0 text-accent"} />
+      <span
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
+        style={{ background: brand ? `${brand}22` : "rgb(var(--accent) / 0.14)" }}
+      >
+        <Icon size={20} color={brand} className={brand ? "" : "text-accent"} aria-hidden="true" />
+      </span>
       {name}
     </span>
   );

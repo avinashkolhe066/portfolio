@@ -7,7 +7,7 @@ import { canHover } from "../lib/scrollTo";
 import Reveal from "../components/ui/Reveal";
 import SectionHeading from "../components/ui/SectionHeading";
 import ProjectModal from "../components/ui/ProjectModal";
-import { techIcon } from "../components/ui/TechChip";
+import { TechIcon } from "../components/ui/TechChip";
 
 const img = (f) => `${import.meta.env.BASE_URL}projects/${f}`;
 
@@ -89,15 +89,12 @@ function Panel({ p, m, i, active, onActivate, onOpen }) {
         </p>
 
         <div className="mt-4 flex flex-wrap gap-1.5 sm:gap-2">
-          {p.stack.map((s) => {
-            const [Icon, color] = techIcon(s, Layers);
-            return (
-              <span key={s} className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-black/35 px-2 py-1 text-[11px] sm:px-2.5 sm:text-xs">
-                <Icon size={13} color={color && color !== "currentColor" ? color : undefined} className="shrink-0" />
-                {s}
-              </span>
-            );
-          })}
+          {p.stack.map((s) => (
+            <span key={s} className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-black/35 px-2 py-1 text-[11px] sm:px-2.5 sm:text-xs">
+              <TechIcon name={s} fallback={Layers} size={13} className="shrink-0" />
+              {s}
+            </span>
+          ))}
         </div>
 
         <div className="mt-5 flex flex-wrap gap-3">

@@ -115,7 +115,7 @@ export default function Quotes() {
             ))}
             <p className={`${textCls} self-center text-fg`}>
               {typed.slice(0, Math.min(n, s))}
-              {n > s && <span className="text-accent">{typed.slice(s, e)}</span>}
+              {n > s && <span className="font-semibold text-fg">{typed.slice(s, e)}</span>}
               {n > e && typed.slice(e)}
               <span className="ml-1 inline-block h-[0.85em] w-[3px] translate-y-[0.1em] bg-accent" style={{ animation: "quote-caret 1s steps(1) infinite" }} />
             </p>

@@ -80,7 +80,7 @@ export default function Contact() {
         <Reveal className="min-w-0 space-y-3 md:space-y-5">
           <div className="flex items-center gap-3 rounded-2xl border border-line bg-card/80 py-3 pl-4 pr-2">
             <Mail className="shrink-0 text-accent" size={20} />
-            <a href={`mailto:${profile.email}`} className="min-w-0 flex-1 break-all text-[15px] leading-snug hover:text-accent sm:text-base">
+            <a href={`mailto:${profile.email}`} className="min-w-0 flex-1 break-all text-[15px] leading-snug hover:underline sm:text-base">
               {profile.email}
             </a>
             <button onClick={copy} aria-label="Copy email address" className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-line">

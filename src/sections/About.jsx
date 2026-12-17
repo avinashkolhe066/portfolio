@@ -1,57 +1,73 @@
-import { useState } from "react";
 import { MapPin } from "lucide-react";
-import { profile } from "../data/portfolio";
+import { profile, education } from "../data/portfolio";
 import Reveal from "../components/ui/Reveal";
 import SectionHeading from "../components/ui/SectionHeading";
-import TiltCard from "../components/ui/TiltCard";
 import NowBuilding from "../components/ui/NowBuilding";
 
+// Content comes from the resume. Edit here to change the About section.
+const lead =
+  "Full-Stack Developer who specializes in building clean, scalable frontends with React. I design reusable component systems and connect them to REST APIs for fast, reliable user experiences.";
+const second = "I also build AI-powered products, from RAG-based Q&A to LLM tool-calling.";
+
+const focus = [
+  ["Frontend", "Clean, scalable interfaces in React, built from reusable component systems."],
+  ["Backend", "REST APIs with Node.js, Express and FastAPI, secured with JWT and kept live with Socket.IO."],
+  ["AI products", "RAG-based Q&A, LLM tool-calling, and OCR and computer vision pipelines."],
+];
+
+const facts = [
+  ["Based in", profile.location, null],
+  ["Studying", `Master of Computer Applications, ${education[0].year}`, "Thakur Institute of Management Studies, University of Mumbai"],
+  ["Recognition", "First Runner-Up, GenAI Competition at ICAIM", null],
+  ["Languages", profile.languages.join(", "), null],
+  ["Outside of code", profile.interests.join(", "), null],
+];
+
 export default function About() {
-  const [broken, setBroken] = useState(false);
-
   return (
-    <section id="about" className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-6 sm:py-24 md:min-h-screen md:grid-cols-2 md:gap-14">
-      {/* The profile card is a dark artwork, so it keeps its own look in every theme mode */}
-      <Reveal className="relative mx-auto w-full max-w-sm md:max-w-lg">
-        <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-accent/20 md:-inset-6 md:bg-accent/25 md:blur-3xl" />
-        <TiltCard max={5} className="overflow-hidden rounded-[1.5rem] border border-accent/40 bg-[#0a0a0e] shadow-xl sm:rounded-[2rem]">
-          {broken ? (
-            <div className="grid aspect-square place-items-center font-serif text-7xl italic text-accent">AK</div>
-          ) : (
-            <img
-              src={profile.photo}
-              alt="Avinash Kolhe, software developer profile card"
-              width="1254"
-              height="1254"
-              loading="lazy"
-              decoding="async"
-              onError={() => setBroken(true)}
-              className="block aspect-square w-full"
-            />
-          )}
-        </TiltCard>
-      </Reveal>
+    <section id="about" className="mx-auto max-w-5xl px-5 py-16 sm:px-6 sm:py-24">
+      <SectionHeading title="About me" sub="Who I am and what I build." />
 
-      <div>
-        <SectionHeading title={`Hi, I'm ${profile.firstName}.`} />
+      <div className="grid gap-12 md:grid-cols-[1.35fr_1fr] md:gap-16">
+        <div>
+          <Reveal>
+            <p className="text-2xl font-medium leading-snug tracking-tight sm:text-3xl">{lead}</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="mt-6 text-lg leading-relaxed text-muted">{second}</p>
+          </Reveal>
+
+          <Reveal delay={0.14} className="mt-10 sm:mt-12">
+            <h3 className="mb-2 text-sm font-medium text-muted">What I focus on</h3>
+            <dl className="divide-y divide-line border-y border-line">
+              {focus.map(([name, text]) => (
+                <div key={name} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6">
+                  <dt className="font-semibold text-fg">{name}</dt>
+                  <dd className="text-muted">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+
+          <Reveal delay={0.2} className="mt-8">
+            <NowBuilding />
+          </Reveal>
+        </div>
+
         <Reveal delay={0.1}>
-          <p className="max-w-prose text-base leading-relaxed text-muted sm:text-lg">{profile.summary}</p>
-        </Reveal>
-        <Reveal delay={0.15} className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2 sm:gap-6">
-          <div>
-            <h3 className="mb-1.5 font-medium">Languages</h3>
-            <p className="text-muted">{profile.languages.join(", ")}</p>
-          </div>
-          <div>
-            <h3 className="mb-1.5 font-medium">Outside of code</h3>
-            <p className="text-muted">{profile.interests.join(", ")}</p>
-          </div>
-        </Reveal>
-        <Reveal delay={0.2} className="mt-6 flex items-center gap-2 text-muted sm:mt-8">
-          <MapPin size={16} className="text-accent" /> {profile.location}
-        </Reveal>
-        <Reveal delay={0.25} className="mt-6 sm:mt-8">
-          <NowBuilding />
+          <h3 className="mb-2 text-sm font-medium text-muted">Quick facts</h3>
+          <dl className="divide-y divide-line border-y border-line">
+            {facts.map(([label, value, sub]) => (
+              <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-4 sm:grid-cols-[7.5rem_1fr]">
+                <dt className="text-sm text-muted">{label}</dt>
+                <dd className="font-medium">
+                  {label === "Based in" && <MapPin size={15} className="mr-1.5 inline -translate-y-px text-accent" />}
+                  {value}
+                  {sub && <span className="mt-1 block text-sm font-normal text-muted">{sub}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
     </section>
